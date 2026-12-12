@@ -1,0 +1,16 @@
+{
+  "name": "gaonghar",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node deploy/server.mjs",
+    "db:init": "node --env-file=.env deploy/init.mjs",
+    "admin:setup": "node --env-file=.env deploy/init.mjs --admin"
+  },
+  "dependencies": {
+    "@libsql/client": "0.18.0"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}

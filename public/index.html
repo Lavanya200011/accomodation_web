@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GaonGhar — Affordable rooms in villages near you</title>
+<meta name="description" content="Find affordable, available rooms for rent in rural areas and small towns near you. Quick nearby search, availability filters and direct owner contact." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=DM+Serif+Text:ital@0;1&amp;display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700&display=swap" rel="stylesheet" />
+<link href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="/roles.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23b4532a'/><text x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'>G</text></svg>" />
+</head>
+<body>
+<a class="skip" href="#finder">Skip to rooms</a>
+
+<header class="topbar" id="top">
+  <div class="wrap topbar-inner">
+    <a href="#top" class="brand" aria-label="GaonGhar home"><svg class="brand-mark" aria-hidden="true" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#285941"/><path d="m7 20 13-10 13 10M11 18v12h18V18M17 30v-9h6v9" stroke="#fbf8e8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Gaon<span>Ghar</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#finder" class="active-nav" data-i18n="nav_find">Browse rooms</a>
+      <a href="#how" data-i18n="nav_how">How it works</a>
+      <button class="nav-link" id="openSaved" type="button"><i data-lucide="heart"></i><span data-i18n="nav_saved">Saved rooms</span> <span class="count" id="savedCount">0</span></button>
+    </nav>
+    <div class="top-actions">
+      <details class="display-options"><summary aria-label="Display and language settings"><i data-lucide="settings-2"></i></summary><div class="display-menu">
+      <button class="icon-btn" id="langBtn" type="button" aria-label="Switch language" title="Switch language">हिं</button>
+      <button class="icon-btn" id="dataBtn" type="button" aria-pressed="false" title="Low-data mode: hides photos and map">
+        <i data-lucide="image-off"></i><span class="sr">Low-data mode</span>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle dark mode"><i data-lucide="moon"></i></button>
+<span>Language · Photos · Theme</span><button class="mobile-saved" type="button" id="mobileSaved">Saved rooms</button></div></details>
+      <button class="btn btn-ghost btn-sm account-btn" id="accountBtn" type="button"><i data-lucide="user-round"></i><span id="accountLabel">Sign in</span></button>
+      <button class="btn btn-primary btn-sm" id="openList" type="button"><i data-lucide="plus"></i><span data-i18n="list_room">List your room</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-media" role="img" aria-label="Village houses beside green fields at sunset"></div>
+    <div class="wrap hero-inner">
+      <p class="eyebrow" data-i18n="hero_eyebrow">Nagpur district, Maharashtra</p>
+      <h1 id="heroTitle" data-i18n="hero_title">Find a room.<br><em>Feel at home.</em></h1>
+      <p class="hero-sub" data-i18n="hero_sub">Affordable monthly rooms in villages and small towns. Find your place and connect directly with the owner.</p>
+
+      </div></section>
+<div class="wrap search-shell"><form class="quick" id="quickForm" role="search" autocomplete="off">
+        <label class="q-field q-loc">
+          <i class="field-icon" data-lucide="map-pin"></i><span class="q-label" data-i18n="q_where">Location</span>
+          <input id="qPlace" type="text" autocomplete="off" placeholder="Enter a village or town" data-i18n-ph="q_where_ph" />
+        </label>
+        <label class="q-field q-budget">
+          <i class="field-icon" data-lucide="wallet"></i><span class="q-label" data-i18n="q_budget">Monthly budget</span>
+          <span class="money-in"><span aria-hidden="true">₹</span><input id="qBudget" type="number" inputmode="numeric" min="500" max="20000" step="50" value="4000" placeholder="4000" aria-label="Maximum rent per month in rupees" /></span>
+        </label>
+        <button type="button" class="btn btn-ghost q-near" id="nearMe"><i data-lucide="locate-fixed"></i><span data-i18n="near_me">Near me</span></button>
+        <button type="submit" class="btn btn-primary q-go"><i data-lucide="search"></i><span data-i18n="search">Search rooms</span></button>
+      </form>
+
+    </div>
+  <section class="finder wrap" id="finder" aria-labelledby="finderTitle">
+    <div class="finder-head">
+      <div>
+        <h2 id="finderTitle" data-i18n="finder_title">Explore nearby rooms</h2>
+        <p class="muted" id="originText">Showing distances from Nagpur city centre</p>
+      </div>
+      <div class="toolbar">
+        <button class="btn btn-ghost btn-sm only-mobile" id="openFilters" type="button"><i data-lucide="sliders-horizontal"></i><span data-i18n="filters">Filters</span> <span class="count" id="filterCount" hidden>0</span></button>
+        <label class="sort">
+          <span class="sr">Sort by</span>
+          <select id="sortBy">
+            <option value="near" data-i18n="sort_near">Nearest first</option>
+            <option value="low" data-i18n="sort_low">Rent: low to high</option>
+            <option value="high" data-i18n="sort_high">Rent: high to low</option>
+            <option value="rating" data-i18n="sort_rating">Top rated</option>
+            <option value="new" data-i18n="sort_new">Newest</option>
+          </select>
+        </label>
+        <div class="seg" role="group" aria-label="View">
+          <button type="button" class="seg-btn" data-view="split" aria-pressed="false"><i data-lucide="columns-2"></i><span class="sr">List and map</span></button>
+          <button type="button" class="seg-btn is-on" data-view="list" aria-pressed="true"><i data-lucide="list"></i><span class="sr">List only</span></button>
+          <button type="button" class="seg-btn" data-view="map" aria-pressed="false"><i data-lucide="map"></i><span class="sr">Map only</span></button>
+        </div>
+      </div>
+    </div>
+
+          <div class="chips" aria-label="Quick filters">
+        <button type="button" class="chip" data-quick="cheap"><i data-lucide="indian-rupee"></i><span data-i18n="chip_cheap">Under ₹1,500</span></button>
+        <button type="button" class="chip" data-quick="now"><i data-lucide="calendar-check"></i><span data-i18n="chip_now">Available today</span></button>
+        <button type="button" class="chip" data-quick="family"><i data-lucide="house"></i><span data-i18n="chip_family">Family house</span></button>
+        <button type="button" class="chip" data-quick="students"><i data-lucide="graduation-cap"></i><span data-i18n="chip_students">For students</span></button>
+        <button type="button" class="chip" data-quick="short"><i data-lucide="clock-3"></i><span data-i18n="chip_short">Short stay</span></button>
+      </div>
+    <div class="finder-body" id="finderBody" data-view="list">
+      <aside class="filters" id="filters" aria-label="Filters">
+        <div class="filters-head only-mobile">
+          <strong data-i18n="filters">Filters</strong>
+          <button class="icon-btn" type="button" id="closeFilters" aria-label="Close filters"><i data-lucide="x"></i></button>
+        </div>
+
+        <fieldset class="f-group">
+          <legend data-i18n="f_avail">Availability</legend>
+          <label class="radio"><input type="radio" name="avail" value="all" /> <span data-i18n="f_avail_all">Show all</span></label>
+          <label class="radio"><input type="radio" name="avail" value="now" checked /> <span data-i18n="f_avail_now">Available now</span></label>
+          <label class="radio"><input type="radio" name="avail" value="7" /> <span data-i18n="f_avail_7">Within 7 days</span></label>
+          <label class="radio"><input type="radio" name="avail" value="30" /> <span data-i18n="f_avail_30">Within 30 days</span></label>
+          <label class="field-sm"><span data-i18n="f_movein">Or move-in by</span><input type="date" id="moveIn" /></label>
+        </fieldset>
+
+        <fieldset class="f-group">
+          <legend><label for="rentNum" data-i18n="f_rent">Max rent</label> <span class="money-in money-sm"><span aria-hidden="true">₹</span><input id="rentNum" type="number" inputmode="numeric" min="500" max="20000" step="50" value="4000" /></span></legend>
+          <input type="range" id="rent" min="500" max="15000" step="250" value="4000" aria-label="Maximum monthly rent" />
+          <div class="range-scale"><span>₹500</span><span>₹15,000</span></div>
+        </fieldset>
+
+        <fieldset class="f-group">
+          <legend><span data-i18n="f_dist">Distance</span> <output id="distOut">40 km</output></legend>
+          <input type="range" id="dist" min="2" max="80" step="1" value="40" aria-label="Maximum distance in kilometres" />
+          <div class="range-scale"><span>2 km</span><span>80 km</span></div>
+        </fieldset>
+
+        <fieldset class="f-group">
+          <legend data-i18n="f_type">Room type</legend>
+          <div class="pill-set" id="typeSet"></div>
+        </fieldset>
+
+        <fieldset class="f-group">
+          <legend data-i18n="f_stay">Stay</legend>
+          <div class="pill-set">
+            <label class="pill"><input type="radio" name="stay" value="any" checked /><span data-i18n="any">Any</span></label>
+            <label class="pill"><input type="radio" name="stay" value="monthly" /><span data-i18n="monthly">Monthly</span></label>
+            <label class="pill"><input type="radio" name="stay" value="daily" /><span data-i18n="daily">Short stay</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="f-group">
+          <legend data-i18n="f_for">Suitable for</legend>
+          <div class="pill-set" id="tenantSet">
+            <label class="pill"><input type="radio" name="tenant" value="any" checked><span data-i18n="any">Any</span></label>
+            <label class="pill"><input type="radio" name="tenant" value="Male"><span data-i18n="t_male">Male</span></label>
+            <label class="pill"><input type="radio" name="tenant" value="Female"><span data-i18n="t_female">Female</span></label>
+            <label class="pill"><input type="radio" name="tenant" value="Family"><span data-i18n="t_family">Family</span></label>
+            <label class="pill"><input type="radio" name="tenant" value="Students"><span data-i18n="t_students">Students</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="f-group">
+          <legend data-i18n="f_amen">Must have</legend>
+          <div class="check-grid" id="amenSet"></div>
+        </fieldset>
+
+        <fieldset class="f-group">
+          <label class="switch"><input type="checkbox" id="verified" /><span class="track"></span><span data-i18n="f_verified">Verified owners only</span></label>
+          <label class="switch"><input type="checkbox" id="food" /><span class="track"></span><span data-i18n="f_food">Meals available</span></label>
+        </fieldset>
+
+        <div class="filters-foot">
+          <button class="btn btn-ghost btn-sm" type="button" id="resetFilters" data-i18n="reset">Reset filters</button>
+          <button class="btn btn-primary btn-sm only-mobile" type="button" id="applyFilters"><span data-i18n="show">Show</span>&nbsp;<span id="applyCount">0</span></button>
+        </div>
+      </aside>
+
+      <div class="results" id="results" aria-live="polite">
+        <p class="result-count" id="resultCount"></p>
+        <div class="cards" id="cards"></div>
+      </div>
+
+      <div class="map-col" id="mapCol">
+        <div class="map" id="map" aria-label="Map of rooms"></div>
+        <button class="btn btn-sm map-pick" id="pickOnMap" type="button" aria-pressed="false"><i data-lucide="map-pin"></i><span data-i18n="pick_map">Pick my location on map</span></button>
+        <div class="map-off" id="mapFallback" hidden>
+          <strong>Search from a location</strong><p>Enter coordinates or explore this area in OpenStreetMap.</p>
+          <form id="coordForm" class="coords"><label>Latitude<input required type="number" step="any" min="-90" max="90" name="latitude"></label><label>Longitude<input required type="number" step="any" min="-180" max="180" name="longitude"></label><button class="btn btn-primary btn-sm">Use location</button></form>
+          <a id="areaMap" href="https://www.openstreetmap.org/" target="_blank" rel="noopener">Open area map</a>
+        </div>
+        <div class="map-off" id="mapOff" hidden>
+          <i data-lucide="map-pin-off"></i>
+          <p data-i18n="map_off">Map paused in low-data mode.</p>
+          <button class="btn btn-ghost btn-sm" type="button" id="loadMapAnyway" data-i18n="load_map">Load map anyway</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats wrap" aria-label="Platform at a glance">
+    <div><strong id="statRooms">0</strong><span data-i18n="stat_rooms">rooms listed</span></div>
+    <div><strong id="statVillages">0</strong><span data-i18n="stat_villages">villages &amp; towns</span></div>
+    <div><strong id="statAvg">₹0</strong><span data-i18n="stat_avg">average rent / month</span></div>
+    <div><strong>₹0</strong><span data-i18n="stat_fee">broker fee</span></div>
+  </section>
+
+  <section class="how" id="how" aria-labelledby="howTitle">
+    <div class="wrap how-grid">
+      <div class="how-media"><img src="img/room6.jpg" alt="Two-storey village house with an upstairs rental room and outside staircase" loading="lazy" width="900" height="675" /></div>
+      <div>
+        <p class="eyebrow" data-i18n="how_eyebrow">Simple, like asking a neighbour</p>
+        <h2 id="howTitle" data-i18n="how_title">How GaonGhar works</h2>
+        <ol class="steps">
+          <li><strong data-i18n="s1_t">Search nearby</strong><span data-i18n="s1_d">Type your village or tap “Near me”. Rooms are sorted by real distance.</span></li>
+          <li><strong data-i18n="s2_t">Check availability</strong><span data-i18n="s2_d">Every listing shows if it is free today or the date it opens up.</span></li>
+          <li><strong data-i18n="s3_t">Call or visit</strong><span data-i18n="s3_d">Call, WhatsApp, or book a visit with the owner. You never pay a broker.</span></li>
+        </ol>
+        <div class="tips">
+          <h3 data-i18n="tips_t">Before you pay any advance</h3>
+          <ul>
+            <li data-i18n="tip1">Visit the room in daylight and check water supply and electricity.</li>
+            <li data-i18n="tip2">Ask for a written rent receipt or simple agreement.</li>
+            <li data-i18n="tip3">Never send money to someone you have not met.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="owner-cta wrap" aria-labelledby="ownerTitle">
+    <div>
+      <h2 id="ownerTitle" data-i18n="owner_t">Have an empty room at home?</h2>
+      <p data-i18n="owner_d">List it free in two minutes. Students, teachers, health workers and families nearby are looking.</p>
+    </div>
+    <button class="btn btn-light" type="button" id="openList2"><i data-lucide="home"></i><span data-i18n="list_room">List your room</span></button>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <a href="#top" class="brand">Gaon<span>Ghar</span></a>
+      <p class="muted" data-i18n="foot_d">Affordable rural room rentals. Demo listings around Nagpur district, Maharashtra.</p>
+    </div>
+    <p class="muted small">Map data © OpenStreetMap contributors. Tiles by OpenFreeMap.<br><a href="/admin/login">Administrator sign-in</a></p>
+  </div>
+</footer>
+
+<!-- Room detail dialog -->
+<dialog class="modal" id="roomModal" aria-labelledby="roomTitle">
+  <div class="modal-inner" id="roomBody"></div>
+</dialog>
+
+<!-- List room dialog -->
+<dialog class="modal" id="listModal" aria-labelledby="listTitle">
+  <form class="modal-inner form" id="listForm" method="dialog">
+    <div class="modal-head">
+      <h2 id="listTitle" data-i18n="list_room">List your room</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Close"><i data-lucide="x"></i></button>
+    </div>
+    <div class="form-grid">
+      <label class="full"><span data-i18n="lf_title">Room title</span><input name="title" required minlength="3" maxlength="60" placeholder="e.g. Clean room near bus stand" data-i18n-ph="lf_title_ph" /></label>
+
+      <div class="full field">
+        <label for="lfVillage" data-i18n="lf_village">Village / town</label>
+        <div class="suggest-wrap"><input name="village" id="lfVillage" required minlength="2" maxlength="60" autocomplete="off" placeholder="Start typing, e.g. Saoner" data-i18n-ph="lf_village_ph" /></div>
+      </div>
+      <label class="full"><span data-i18n="lf_near">Nearby landmark (optional)</span><input name="near" id="lfNear" maxlength="80" placeholder="e.g. Bus stand, college, MIDC gate" data-i18n-ph="lf_near_ph" /></label>
+
+      <div class="full field">
+        <div class="field-head"><span class="field-label" data-i18n="lf_loc">Exact location</span><button class="btn btn-ghost btn-xs" type="button" id="lfLocate"><i data-lucide="locate-fixed"></i><span data-i18n="use_my_loc">Use my location</span></button></div>
+        <div class="lf-map" id="lfMap" aria-label="Map to pick the room location"></div>
+        <details><summary>Enter exact coordinates</summary><div class="coords"><label>Latitude<input type="number" step="any" min="-90" max="90" id="manualLat"></label><label>Longitude<input type="number" step="any" min="-180" max="180" id="manualLng"></label></div></details>
+        <p class="small muted lf-map-hint" id="lfMapHint" data-i18n="lf_map_hint">Tap the map to drop a pin on your room. Drag the pin to adjust.</p>
+      </div>
+
+      <fieldset class="full"><legend data-i18n="f_type">Room type</legend><div class="pill-set pill-lg" id="lfTypes"></div></fieldset>
+      <fieldset class="full"><legend data-i18n="lf_pref">Tenant preference</legend>
+        <div class="pill-set pill-lg">
+          <label class="pill"><input type="radio" name="lftenant" value="Any" checked><span data-i18n="t_any">Anyone</span></label>
+          <label class="pill"><input type="radio" name="lftenant" value="Male"><span data-i18n="t_male_only">Male only</span></label>
+          <label class="pill"><input type="radio" name="lftenant" value="Female"><span data-i18n="t_female_only">Female only</span></label>
+          <label class="pill"><input type="radio" name="lftenant" value="Family"><span data-i18n="t_family">Family</span></label>
+          <label class="pill"><input type="radio" name="lftenant" value="Students"><span data-i18n="t_students">Students</span></label>
+        </div>
+      </fieldset>
+
+      <label>Refundable deposit (₹, optional)<input name="deposit" type="number" step="1" min="0" max="100000" placeholder="Ask owner" /></label>
+      <label><span data-i18n="lf_rent">Rent per month (₹)</span><input name="rent" type="number" inputmode="numeric" min="300" max="20000" step="50" required placeholder="2000" /></label>
+      <label><span data-i18n="lf_avail">Available from</span><input name="from" type="date" id="lfFrom" required /></label>
+      <label><span data-i18n="lf_name">Your name</span><input name="owner" required maxlength="40" autocomplete="name" /></label>
+      <label><span data-i18n="lf_phone">Phone number</span><input name="phone" type="tel" inputmode="numeric" required pattern="[0-9]{10}" maxlength="10" placeholder="10 digit number" /></label>
+
+      <div class="full field">
+        <div class="field-head"><span class="field-label" data-i18n="lf_photos">Room photos (up to 4)</span><span class="small muted" id="lfPhotoCount">0/4</span></div>
+        <div class="photo-drop" data-drop="lf">
+          <div class="photo-grid" id="lfPhotos"></div>
+          <p class="small muted photo-empty" id="lfPhotoEmpty" data-i18n="photo_tip">Rooms with clear photos get more calls. The first photo is the cover shown on the room card.</p>
+          <div class="photo-btns" id="lfPhotoBtns">
+            <label class="btn btn-ghost btn-sm photo-pick"><input type="file" accept="image/*" capture="environment" data-pick="lf" /><i data-lucide="camera"></i><span data-i18n="take_photo">Take photo</span></label>
+            <label class="btn btn-ghost btn-sm photo-pick"><input type="file" accept="image/*" multiple data-pick="lf" /><i data-lucide="image-plus"></i><span data-i18n="choose_photos">Choose from gallery</span></label>
+          </div>
+        </div>
+      </div>
+
+      <fieldset class="full"><legend data-i18n="f_amen">Must have</legend><div class="check-grid" id="lfAmen"></div></fieldset>
+    </div>
+    <p class="form-err" id="listErr" role="alert" hidden></p>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" type="button" data-close data-i18n="cancel">Cancel</button>
+      <button class="btn btn-primary" type="submit" data-i18n="publish">Submit for review</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Edit photos dialog (owner) -->
+<dialog class="modal modal-md" id="photoModal" aria-labelledby="photoTitle">
+  <form class="modal-inner form" id="photoForm" novalidate>
+    <div class="modal-head">
+      <div><h2 id="photoTitle" data-i18n="edit_photos">Room photos</h2><p class="small muted" id="photoRoom"></p></div>
+      <button class="icon-btn" type="button" data-close aria-label="Close"><i data-lucide="x"></i></button>
+    </div>
+    <div class="field">
+      <div class="field-head"><span class="field-label" data-i18n="lf_photos">Room photos (up to 4)</span><span class="small muted" id="edPhotoCount">0/4</span></div>
+        <div class="photo-drop" data-drop="ed">
+          <div class="photo-grid" id="edPhotos"></div>
+          <p class="small muted photo-empty" id="edPhotoEmpty" data-i18n="photo_tip">Rooms with clear photos get more calls. The first photo is the cover shown on the room card.</p>
+          <div class="photo-btns" id="edPhotoBtns">
+            <label class="btn btn-ghost btn-sm photo-pick"><input type="file" accept="image/*" capture="environment" data-pick="ed" /><i data-lucide="camera"></i><span data-i18n="take_photo">Take photo</span></label>
+            <label class="btn btn-ghost btn-sm photo-pick"><input type="file" accept="image/*" multiple data-pick="ed" /><i data-lucide="image-plus"></i><span data-i18n="choose_photos">Choose from gallery</span></label>
+          </div>
+        </div>
+    </div>
+    <p class="form-err" id="photoErr" role="alert" hidden></p>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" type="button" data-close data-i18n="cancel">Cancel</button>
+      <button class="btn btn-primary" type="submit" data-i18n="save_photos">Save photos</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Saved dialog -->
+<dialog class="modal" id="savedModal" aria-labelledby="savedTitle">
+  <div class="modal-inner">
+    <div class="modal-head">
+      <h2 id="savedTitle" data-i18n="saved_t">Saved rooms &amp; visits</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Close"><i data-lucide="x"></i></button>
+    </div>
+    <div id="savedBody"></div>
+  </div>
+</dialog>
+
+ <!-- Auth dialog -->
+<dialog class="modal modal-sm" id="authModal" aria-labelledby="authTitle">
+  <form class="modal-inner form" id="authForm" novalidate>
+    <div class="modal-head">
+      <h2 id="authTitle">Sign in</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Close"><i data-lucide="x"></i></button>
+    </div>
+    <p class="muted small auth-why" id="authWhy" data-i18n="auth_why">Sign in to save rooms, request visits and list your own room. Your saved rooms are visible only to you.</p>
+    <div class="seg auth-tabs" role="tablist">
+      <button type="button" role="tab" class="seg-btn wide is-on" data-mode="login" aria-selected="true" data-i18n="sign_in_tab">Sign in</button>
+      <button type="button" role="tab" class="seg-btn wide" data-mode="register" aria-selected="false" data-i18n="create_acc">Create account</button>
+    </div>
+    <div class="form-grid one">
+      <label id="authNameRow" hidden><span data-i18n="your_name_l">Your name</span><input name="name" maxlength="40" autocomplete="name" /></label>
+      <label><span data-i18n="lf_phone">Phone number</span><input name="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10 digit mobile number" autocomplete="tel-national" required /></label>
+      <label><span data-i18n="password">Password</span><input name="password" type="password" minlength="6" maxlength="72" autocomplete="current-password" required /><small class="muted" id="pwHint" hidden data-i18n="pw_hint">At least 6 characters.</small></label>
+      <label class="check"><input type="checkbox" name="remember" checked /><span data-i18n="remember">Keep me signed in on this device</span></label>
+    </div>
+    <p class="form-err" id="authErr" role="alert" hidden></p>
+    <div class="modal-foot">
+      <button class="btn btn-primary full-w" type="submit" id="authSubmit">Sign in</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Account dialog -->
+<dialog class="modal modal-sm" id="acctModal" aria-labelledby="acctTitle">
+  <div class="modal-inner">
+    <div class="modal-head">
+      <h2 id="acctTitle" data-i18n="my_account">My account</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Close"><i data-lucide="x"></i></button>
+    </div>
+    <div id="acctBody"></div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" popover="manual" hidden></div>
+
+<script src="/icons.js"></script>
+<script id="mapLibrary" async src="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script defer src="/roles.js"></script>
+</body></html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin login · GaonGhar</title>
+  <link rel="stylesheet" href="/roles.css">
+</head>
+<body class="portal admin-login">
+  <header>
+    <div class="bar">
+      <a class="brand" href="/">GaonGhar</a>
+      <nav aria-label="Main"><a href="/">Rental site</a></nav>
+    </div>
+  </header>
+  <main>
+    <section class="login-card" aria-labelledby="login-title">
+      <h1 id="login-title">Admin login</h1>
+      <form id="admin-login">
+        <label>Email <input type="email" name="email" maxlength="254" autocomplete="username" required></label>
+        <label>Password <input type="password" name="password" maxlength="120" autocomplete="current-password" required></label>
+        <button type="submit">Log in</button>
+      </form>
+      <p id="login-message" role="status"></p>
+      <details>
+        <summary>Set or reset the admin password</summary>
+        <p>The site owner can use their ChatGPT account to set a GaonGhar admin password.</p>
+        <a class="button secondary" id="verify-owner" href="/signin-with-chatgpt?return_to=%2Fadmin%2Flogin%3Fsetup%3D1" target="_top">Verify site ownership</a>
+        <form id="admin-setup" hidden>
+          <p id="setup-email"></p>
+          <label>New password <input type="password" name="password" minlength="12" maxlength="120" autocomplete="new-password" required></label>
+          <button type="submit">Save admin password</button>
+        </form>
+      </details>
+    </section>
+  </main>
+  <script src="/portal.js" defer></script>
+  <script src="/admin-login.js" defer></script>
+</body>
+</html>

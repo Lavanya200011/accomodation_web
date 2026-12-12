@@ -1,0 +1,13 @@
+{
+  "framework": null,
+  "installCommand": "npm ci",
+  "buildCommand": null,
+  "outputDirectory": "public",
+  "functions": {"api/gateway.js":{"includeFiles":"public/img/**"}},
+  "rewrites": [
+    {"source":"/admin/login","destination":"/admin-login.html"},
+    {"source":"/admin","destination":"/admin.html"},
+    {"source":"/img/:image","destination":"/api/gateway?gg_route=/img/:image"},
+    {"source":"/api/:route((?!gateway$).+)","destination":"/api/gateway?gg_route=/api/:route"}
+  ]
+}
